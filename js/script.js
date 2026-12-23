@@ -5,7 +5,7 @@
 // ---------- Datos de contacto ----------
 // Cambia aquí y se actualiza en toda la página (contacto, pie y pedidos por WhatsApp).
 const CONTACT = {
-  whatsapp: "+504 98507015", // código de país + número, sin espacios ni "+"
+  whatsapp: "50498507015", // código de país + número, sin espacios ni "+"
   whatsappLabel: "+504 9850-7015",
   instagram: "orbita.hn",
   tiktok: "orbita.hn",
@@ -23,7 +23,7 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "Un mini CD con tu portada, chip NFC programado a tu álbum o playlist. Estuche acrílico transparente y cadena de llavero.",
     type: "photo",
-    image: "img/P1.png",
+    image: "img/P1.webp",
     alt: "Mini CD llavero ÓRBITA edición Standard, estuche transparente con disco, portada y mini póster",
     badge: "N.º 01",
   },
@@ -35,7 +35,7 @@ const PRODUCTS = [
     note: "Set de 3 + envío",
     desc: "Set de tres mini CD por era o artista, con tarjetas coleccionables numeradas y empaque especial.",
     type: "photo",
-    image: "img/P2.png",
+    image: "img/P2.webp",
     alt: "Set de tres mini CD llavero ÓRBITA edición Fan Club con tarjetas numeradas",
     badge: "N.º 02",
     tint: "fanclub",
@@ -48,7 +48,7 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "Sube tu propia portada y audio. Ideal para artistas independientes, negocios o regalos con identidad propia.",
     type: "photo",
-    image: "img/P1.png",
+    image: "img/P1.webp",
     alt: "Mini CD llavero ÓRBITA edición Personalizada con arte y audio propios",
     badge: "N.º 03",
     tint: "custom",
@@ -61,7 +61,7 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "Impresión enmarcada de tu portada y tracklist, con chip NFC oculto en el marco. Ideal para escritorio o repisa.",
     type: "photo",
-    image: "img/CuadroEjem.png",
+    image: "img/CuadroEjem.webp",
     alt: "Cuadro NFC ÓRBITA de 21×30 cm, con portada y tracklist, sobre repisa blanca",
     badge: "Chico",
   },
@@ -73,7 +73,7 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "El mismo diseño en tamaño mediano, pensado para pared — el punto medio entre detalle y presencia.",
     type: "photo",
-    image: "img/CuadroEjem.png",
+    image: "img/CuadroEjem.webp",
     alt: "Cuadro NFC ÓRBITA de 30×42 cm, con portada y tracklist, sobre pared blanca",
     badge: "Mediano",
   },
@@ -85,7 +85,7 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "Formato de pared grande, para hacer del álbum el centro del cuarto. Marco reforzado por el mayor tamaño.",
     type: "photo",
-    image: "img/CuadroEjem.png",
+    image: "img/CuadroEjem.webp",
     alt: "Cuadro NFC ÓRBITA de 40×60 cm, con portada y tracklist, sobre pared blanca",
     badge: "Grande",
   },
@@ -97,7 +97,7 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "Audífonos inalámbricos con estuche de carga, cordón incluido y logo Órbita grabado. Empaque tipo caja de regalo.",
     type: "photo",
-    image: "img/TWS1.png",
+    image: "img/TWS1.webp",
     alt: "Audífonos TWS Órbita, estuche blanco, sobre superficie oscura",
     badge: "N.º 04",
   },
@@ -109,7 +109,7 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "Audífonos inalámbricos con estuche de carga, cordón incluido y logo Órbita grabado. Empaque tipo caja de regalo.",
     type: "photo",
-    image: "img/TWS2.png",
+    image: "img/TWS2.webp",
     alt: "Audífonos TWS Órbita, estuche negro, sobre superficie oscura",
     badge: "N.º 05",
   },
@@ -199,6 +199,14 @@ function saveCart() {
 }
 
 // ---------- Productos ----------
+// Tamaño de cada ficha en el bento según cuántos productos se ven, para no dejar huecos.
+function bentoClass(index, count) {
+  if (count === PRODUCTS.length) return ["product-card--featured", "product-card--wide"][index] || "";
+  if (count === 3) return index === 0 ? "product-card--featured" : "product-card--wide";
+  if (count <= 2) return "product-card--wide";
+  return "";
+}
+
 function renderProducts() {
   const query = state.query.trim().toLowerCase();
 
@@ -212,7 +220,7 @@ function renderProducts() {
   $("#productGrid").innerHTML = visible
     .map(
       (p, i) => `
-      <article class="product-card" style="animation-delay:${i * 50}ms">
+      <article class="product-card ${bentoClass(i, visible.length)}" style="animation-delay:${i * 50}ms">
         <div class="product-card__media">${productMedia(p)}</div>
         <div class="product-card__body">
           <span class="product-card__category">${CATEGORY_LABELS[p.category]}</span>
@@ -395,7 +403,10 @@ function bindEvents() {
   $("#filters").addEventListener("click", (e) => {
     const btn = e.target.closest(".filter");
     if (!btn) return;
-    $$(".filter").forEach((f) => f.classList.toggle("is-active", f === btn));
+    $$(".filter").forEach((f) => {
+      f.classList.toggle("is-active", f === btn);
+      f.setAttribute("aria-pressed", String(f === btn));
+    });
     state.category = btn.dataset.category;
     renderProducts();
   });
