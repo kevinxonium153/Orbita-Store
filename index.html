@@ -8,23 +8,12 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <!-- Pantalla de carga: el logo se dibuja mientras carga la página -->
-  <div class="loader" id="loader" role="status" aria-label="Cargando ÓRBITA">
-    <svg class="loader__mark" viewBox="0 0 200 200" aria-hidden="true">
-      <circle class="loader__ring" cx="100" cy="100" r="50" fill="none" stroke-width="9" pathLength="1"/>
-      <ellipse class="loader__orbit" cx="100" cy="100" rx="88" ry="40" fill="none" stroke-width="9" transform="rotate(-28 100 100)" pathLength="1"/>
-      <circle class="loader__dot" cx="171.6" cy="91.1" r="13"/>
-    </svg>
-  </div>
-
+<body id="inicio">
   <!-- Encabezado -->
-  <header class="header" id="inicio">
+  <header class="header">
     <div class="container header__inner">
       <a href="#inicio" class="logo" aria-label="ÓRBITA, inicio">
         <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true"><circle class="mark-ring" cx="100" cy="100" r="50" fill="none" stroke-width="9"/><ellipse class="mark-orbit" cx="100" cy="100" rx="88" ry="40" fill="none" stroke-width="9" transform="rotate(-28 100 100)"/><circle class="mark-dot" cx="171.6" cy="91.1" r="13"/></svg>
@@ -50,65 +39,95 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
+    <!-- Portada -->
+    <section class="hero" aria-labelledby="heroTitle" id="heroCarousel">
+      <div class="hero__slides">
+        <div class="hero__slide is-active" data-label="Mini CD llavero">
+          <img src="img/P1.webp" alt="Mini CD ÓRBITA abierto con disco, cadena y libreto en negro y dorado" width="1120" height="1400" fetchpriority="high">
+        </div>
+        <div class="hero__slide" data-label="Llavero NFC" aria-hidden="true">
+          <img data-src="img/Muestra1.webp" alt="Mini CD llavero colgado del bolsillo de un pantalón" width="1120" height="1400">
+        </div>
+        <div class="hero__slide" data-label="Cuadros NFC" aria-hidden="true">
+          <img data-src="img/CuadroEjem.webp" alt="Celular junto a tres cuadros musicales con portadas en negro y dorado" width="1120" height="1400">
+        </div>
+        <div class="hero__slide hero__slide--audio" data-label="Audífonos TWS" aria-hidden="true">
+          <img data-src="img/TWS1.webp" alt="Audífonos blancos en su estuche de carga abierto" width="1254" height="1254">
+        </div>
+        <div class="hero__slide" data-label="Mini CD de bolsillo" aria-hidden="true">
+          <img data-src="img/Muestra2.webp" alt="Mini CD ÓRBITA enganchado a un bolso negro" width="1120" height="1400">
+        </div>
+      </div>
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="eyebrow">Mini CD · Llavero · Cuadros · NFC</p>
-          <h1 class="hero__title">Tu álbum favorito, <em>en tus manos.</em></h1>
-          <p class="hero__subtitle">Mini CD llavero y cuadros de pared, ambos con NFC integrado. Un toque contra tu celular y suena — sin apps, sin cables. Producción limitada, hecha en Honduras.</p>
+          <p class="eyebrow">Edición 01 <span>·</span> Hecho en Honduras</p>
+          <h1 class="hero__title" id="heroTitle">Tu álbum<br> favorito, <em>en tus manos.</em></h1>
+          <p class="hero__subtitle">Mini CD llavero y cuadros con NFC. Acerca tu celular y abre tu álbum o playlist con un toque.</p>
           <div class="hero__cta">
-            <a href="#productos" class="btn btn--primary">Ver catálogo</a>
+            <a href="#productos" class="btn btn--primary">Ver catálogo
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </a>
             <a href="#como-funciona" class="btn btn--ghost">Cómo funciona</a>
           </div>
-          <p class="hero__note">Edición 01 · Producción limitada · Pago contra entrega</p>
         </div>
-        <div class="hero__visual">
-          <span class="float-tag float-tag--nfc"><span class="dot"></span>NFC listo</span>
-          <span class="float-tag float-tag--play"><span class="dot"></span>▶ reproduciendo</span>
-          <div class="hero__photo" id="heroCarousel" aria-roledescription="carrusel" aria-label="Fotos de productos ÓRBITA">
-            <img class="is-active" src="img/allin.webp" alt="Mini CD llavero ÓRBITA con estuche transparente, disco, tarjeta y mini póster de portada" width="1400" height="933">
-            <img src="img/P1.webp" alt="Mini CD llavero ÓRBITA abierto con disco y libreto de portada" width="1122" height="1402" loading="lazy">
-            <img src="img/Muestra1.webp" alt="Mini CD llavero ÓRBITA colgado del bolsillo de un pantalón" width="1122" height="1402" loading="lazy">
-            <img src="img/TWS1.webp" alt="Audífonos TWS en su estuche de carga abierto" width="1254" height="1254" loading="lazy">
-            <img src="img/Muestra2.webp" alt="Muestra de producto ÓRBITA" width="1122" height="1402" loading="lazy">
-            <div class="hero__dots" role="tablist" aria-label="Elegir foto"></div>
+        <div class="hero__controls" role="group" aria-label="Fotos de productos" hidden>
+          <div class="hero__progress">
+            <button type="button" class="hero__toggle" aria-label="Pausar carrusel">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+                <path class="play" d="M3 1l12 7-12 7z"/>
+              </svg>
+            </button>
+            <span class="hero__number" aria-hidden="true">01</span>
+            <div class="hero__dots"></div>
+            <span class="hero__total" aria-hidden="true"></span>
+          </div>
+          <div class="hero__navigation">
+            <span class="hero__caption"></span>
+            <button type="button" class="hero__prev" aria-label="Foto anterior">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="hero__next" aria-label="Foto siguiente">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Cómo funciona -->
-    <section class="section" id="como-funciona">
-      <div class="container">
+    <section class="section" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="container how">
         <div class="section-head">
           <p class="eyebrow">Cómo funciona</p>
-          <h2 class="section-title">Tres pistas, un solo toque.</h2>
+          <h2 class="section-title" id="como-titulo">Tres pistas, un solo toque.</h2>
         </div>
+        <img class="how__photo" src="img/nfc.webp" width="850" height="1062" loading="lazy" decoding="async"
+             alt="Llavero mini CD junto a un celular que reproduce el álbum con la misma portada de ÓRBITA.">
         <ol class="tracklist">
           <li class="track">
-            <span class="track__idx">01</span>
+            <span class="track__idx" aria-hidden="true">01</span>
             <div>
-              <h3>Toca tu llavero en tu celular</h3>
-              <p>El chip NFC va escondido dentro del mini CD. Solo acerca el llavero a la parte trasera de tu teléfono, como al pagar sin contacto.</p>
+              <h3>Acerca el llavero al celular</h3>
+              <p>El chip NFC está dentro del mini CD. Acércalo a la parte trasera del teléfono, como al pagar sin contacto.</p>
             </div>
-            <span class="track__dur">0:03</span>
+            <span class="track__dur" aria-hidden="true">0:03</span>
           </li>
           <li class="track">
-            <span class="track__idx">02</span>
+            <span class="track__idx" aria-hidden="true">02</span>
             <div>
-              <h3>Se abre el álbum al instante</h3>
-              <p>Tu celular reconoce el tag y abre directo la playlist, el video o el álbum que programaste — en Spotify, YouTube o donde tú decidas.</p>
+              <h3>Se abre tu música</h3>
+              <p>Tu celular abre el álbum, la playlist o el video que elegiste en Spotify, YouTube u otra plataforma.</p>
             </div>
-            <span class="track__dur">0:02</span>
+            <span class="track__dur" aria-hidden="true">0:02</span>
           </li>
           <li class="track">
-            <span class="track__idx">03</span>
+            <span class="track__idx" aria-hidden="true">03</span>
             <div>
-              <h3>Lo coleccionas y lo luces</h3>
-              <p>Cada edición trae portada, disco, mini póster y tarjeta — en un estuche real de bolsillo. Se engancha a tu mochila, llaves o bolso.</p>
+              <h3>Llévalo contigo</h3>
+              <p>Engancha el estuche a tus llaves, mochila o bolso. Cada edición incluye portada, disco, mini póster y tarjeta.</p>
             </div>
-            <span class="track__dur">0:04</span>
+            <span class="track__dur" aria-hidden="true">0:04</span>
           </li>
         </ol>
       </div>
@@ -123,22 +142,38 @@
         </div>
         <div class="features">
           <div class="feature">
+            <img class="feature__photo" src="img/allin.webp" alt="Estuche del mini CD abierto y cerrado, en un bolsillo y en un bolso" width="1400" height="933" loading="lazy" decoding="async">
             <p class="feature__mark">Estuche</p>
             <h3>Jewel case transparente</h3>
             <p>Réplica fiel del CD clásico, con bisagra funcional y cadena para llavero.</p>
           </div>
           <div class="feature">
-            <p class="feature__mark">Chip</p>
+            <p class="feature__mark">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <rect x="3" y="5" width="13" height="22" rx="3"/><path d="M8 23h3m9-11q3 4 0 8m4-12q6 8 0 16"/>
+              </svg>
+              Chip
+            </p>
             <h3>NFC NTAG213/215</h3>
             <p>Compatible con la gran mayoría de celulares Android e iPhone sin instalar nada.</p>
           </div>
           <div class="feature">
-            <p class="feature__mark">Arte</p>
+            <p class="feature__mark">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="24" height="24" rx="3"/><circle cx="12" cy="12" r="3"/><path d="m4 23 7-6 4 3 7-8 6 6"/>
+              </svg>
+              Arte
+            </p>
             <h3>Portada + mini póster</h3>
             <p>Impresión a color con el arte de tu álbum o el de tu artista favorito.</p>
           </div>
           <div class="feature">
-            <p class="feature__mark">Extra</p>
+            <p class="feature__mark">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="11" y="5" width="16" height="23" rx="2"/><path d="M7 24 3 7q-.5-2 1.5-2.5L14 2m5 8c.6 3.4 1.6 4.4 5 5-3.4.6-4.4 1.6-5 5-.6-3.4-1.6-4.4-5-5 3.4-.6 4.4-1.6 5-5Zm-3 14h6"/>
+              </svg>
+              Extra
+            </p>
             <h3>Tarjeta coleccionable</h3>
             <p>Tipo photocard, numerada, para tus álbumes por edición o por artista.</p>
           </div>

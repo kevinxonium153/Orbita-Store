@@ -8,8 +8,9 @@ HTML, CSS y JavaScript puro, sin dependencias.
 ```
 index.html      → Estructura: portada, cómo funciona, qué incluye, catálogo y contacto
 css/styles.css  → Estilos con la paleta oficial (negro tinta, crema cálido, dorado)
-js/script.js    → Datos de contacto, catálogo, filtros, búsqueda y carrito
-img/            → Fotos de producto
+js/script.js    → Carrusel, datos de contacto, catálogo, filtros, búsqueda y carrito
+img/            → Fotos de producto e imágenes ilustrativas
+fonts/          → Fraunces, Work Sans e IBM Plex Mono con sus licencias SIL OFL
 ```
 
 ## Cómo verla
@@ -17,6 +18,13 @@ img/            → Fotos de producto
 Abre `index.html` en el navegador (doble clic).
 
 ## Personalizar
+
+Para cambiar la portada, edita los bloques `.hero__slide` de `index.html`.
+La primera foto usa `src` y las demás usan `data-src` para descargarse cuando se muestran.
+Actualiza también la etiqueta `data-label`, el texto alternativo y las dimensiones.
+El carrusel se pausa al elegir una foto y respeta las preferencias de movimiento reducido y ahorro de datos.
+
+Los cuadros `cuadro-horizontes.webp` y `cuadro-caminos.webp` son imágenes ilustrativas generadas a partir de la colección de referencia.
 
 - **Contacto:** objeto `CONTACT` al inicio de `js/script.js` (WhatsApp, Instagram, TikTok, correo).
   Se actualiza en toda la página y en los pedidos.

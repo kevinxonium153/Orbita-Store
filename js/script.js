@@ -24,7 +24,7 @@ const PRODUCTS = [
     desc: "Un mini CD con tu portada, chip NFC programado a tu álbum o playlist. Estuche acrílico transparente y cadena de llavero.",
     type: "photo",
     image: "img/P1.webp",
-    alt: "Mini CD llavero ÓRBITA edición Standard, estuche transparente con disco, portada y mini póster",
+    alt: "Mini CD negro y dorado en un estuche transparente abierto, con cadena y libreto de ÓRBITA",
     badge: "N.º 01",
   },
   {
@@ -36,7 +36,7 @@ const PRODUCTS = [
     desc: "Set de tres mini CD por era o artista, con tarjetas coleccionables numeradas y empaque especial.",
     type: "photo",
     image: "img/P2.webp",
-    alt: "Set de tres mini CD llavero ÓRBITA edición Fan Club con tarjetas numeradas",
+    alt: "Estuches transparentes con mini CD de diseño orbital y una portada de ÓRBITA",
     badge: "N.º 02",
     tint: "fanclub",
   },
@@ -48,10 +48,9 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "Sube tu propia portada y audio. Ideal para artistas independientes, negocios o regalos con identidad propia.",
     type: "photo",
-    image: "img/P1.webp",
-    alt: "Mini CD llavero ÓRBITA edición Personalizada con arte y audio propios",
+    image: "img/Muestra2.webp",
+    alt: "Llavero con la portada de ÓRBITA colgado del asa de un bolso negro",
     badge: "N.º 03",
-    tint: "custom",
   },
   {
     id: 4,
@@ -61,8 +60,8 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "Impresión enmarcada de tu portada y tracklist, con chip NFC oculto en el marco. Ideal para escritorio o repisa.",
     type: "photo",
-    image: "img/CuadroEjem.webp",
-    alt: "Cuadro NFC ÓRBITA de 21×30 cm, con portada y tracklist, sobre repisa blanca",
+    image: "img/cuadro-horizontes.webp",
+    alt: "Cuadro Horizontes con un sol dorado sobre el mar, apoyado en un escritorio junto a una taza",
     badge: "Chico",
   },
   {
@@ -74,7 +73,7 @@ const PRODUCTS = [
     desc: "El mismo diseño en tamaño mediano, pensado para pared — el punto medio entre detalle y presencia.",
     type: "photo",
     image: "img/CuadroEjem.webp",
-    alt: "Cuadro NFC ÓRBITA de 30×42 cm, con portada y tracklist, sobre pared blanca",
+    alt: "Un celular muestra la portada de En otra orilla frente a tres cuadros NFC en la pared",
     badge: "Mediano",
   },
   {
@@ -85,8 +84,8 @@ const PRODUCTS = [
     note: "+ envío contra entrega",
     desc: "Formato de pared grande, para hacer del álbum el centro del cuarto. Marco reforzado por el mayor tamaño.",
     type: "photo",
-    image: "img/CuadroEjem.webp",
-    alt: "Cuadro NFC ÓRBITA de 40×60 cm, con portada y tracklist, sobre pared blanca",
+    image: "img/cuadro-caminos.webp",
+    alt: "Cuadro Caminos con ondas doradas sobre fondo negro, colgado encima de un tocadiscos",
     badge: "Grande",
   },
   {
@@ -98,7 +97,7 @@ const PRODUCTS = [
     desc: "Audífonos inalámbricos con estuche de carga, cordón incluido y logo Órbita grabado. Empaque tipo caja de regalo.",
     type: "photo",
     image: "img/TWS1.webp",
-    alt: "Audífonos TWS Órbita, estuche blanco, sobre superficie oscura",
+    alt: "Audífonos blancos dentro de su estuche de carga abierto",
     badge: "N.º 04",
   },
   {
@@ -110,7 +109,7 @@ const PRODUCTS = [
     desc: "Audífonos inalámbricos con estuche de carga, cordón incluido y logo Órbita grabado. Empaque tipo caja de regalo.",
     type: "photo",
     image: "img/TWS2.webp",
-    alt: "Audífonos TWS Órbita, estuche negro, sobre superficie oscura",
+    alt: "Audífonos negros con estuche de carga, cable y almohadillas de repuesto",
     badge: "N.º 05",
   },
 ];
@@ -202,7 +201,6 @@ function saveCart() {
 // Tamaño de cada ficha en el bento según cuántos productos se ven, para no dejar huecos.
 function bentoClass(index, count) {
   if (count === PRODUCTS.length) return ["product-card--featured", "product-card--wide"][index] || "";
-  if (count === 3) return index === 0 ? "product-card--featured" : "product-card--wide";
   if (count <= 2) return "product-card--wide";
   return "";
 }
@@ -217,6 +215,7 @@ function renderProducts() {
     return matchesCategory && matchesQuery;
   });
 
+  $("#productGrid").classList.toggle("product-grid--trio", visible.length === 3);
   $("#productGrid").innerHTML = visible
     .map(
       (p, i) => `
@@ -447,68 +446,99 @@ function bindEvents() {
   $$(".nav__link").forEach((link) => link.addEventListener("click", () => toggleMenu(false)));
 }
 
-// ---------- Pantalla de carga ----------
-// Espera a que la página cargue y a que el logo termine de dibujarse.
-const LOADER_MIN_MS = 2000;
-const loaderStart = performance.now();
-
-function hideLoader() {
-  const loader = $("#loader");
-  if (!loader) return;
-  const wait = Math.max(0, LOADER_MIN_MS - (performance.now() - loaderStart));
-  setTimeout(() => {
-    loader.classList.add("is-done");
-    loader.addEventListener("transitionend", () => loader.remove(), { once: true });
-  }, wait);
-}
-
-window.addEventListener("load", hideLoader);
-
-// ---------- Carrusel del hero ----------
-// Cambia de foto cada 5 s; los puntos permiten elegir una y reinician el contador.
-const HERO_INTERVAL_MS = 5000;
-
+// ---------- Carrusel de portada ----------
 function initHeroCarousel() {
-  const carousel = $("#heroCarousel");
-  if (!carousel) return;
-  const slides = [...carousel.querySelectorAll("img")];
-  const dotsWrap = carousel.querySelector(".hero__dots");
-  if (slides.length < 2) return;
-
+  const hero = $("#heroCarousel");
+  const slides = [...hero.querySelectorAll(".hero__slide")];
+  const controls = hero.querySelector(".hero__controls");
+  const toggle = controls.querySelector(".hero__toggle");
+  const caption = controls.querySelector(".hero__caption");
+  const number = (i) => String(i).padStart(2, "0");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = motion.matches || Boolean(navigator.connection?.saveData);
+  let visible = false;
   let current = 0;
+  let requested = 0;
   let timer;
 
-  const dots = slides.map((_, i) => {
+  const dots = slides.map((slide, i) => {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "hero__dot";
-    dot.setAttribute("role", "tab");
-    dot.setAttribute("aria-label", `Foto ${i + 1} de ${slides.length}`);
-    dot.addEventListener("click", () => {
-      show(i);
-      start();
-    });
-    dotsWrap.appendChild(dot);
+    dot.setAttribute("aria-label", `Foto ${i + 1} de ${slides.length}, ${slide.dataset.label}`);
+    dot.addEventListener("click", () => select(i));
+    controls.querySelector(".hero__dots").appendChild(dot);
     return dot;
   });
 
-  function show(i) {
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && visible && !document.hidden) {
+      timer = setTimeout(() => show((current + 1) % slides.length), 7000);
+    }
+  }
+
+  function setPaused(value) {
+    paused = value;
+    toggle.classList.toggle("is-paused", paused);
+    toggle.setAttribute("aria-label", paused ? "Reproducir carrusel" : "Pausar carrusel");
+    caption.setAttribute("aria-live", paused ? "polite" : "off");
+    schedule();
+  }
+
+  async function show(index) {
+    requested = index;
+    const slide = slides[index];
+    const img = slide.querySelector("img");
+
+    // Descarga solo la foto elegida y conserva la anterior hasta poder mostrarla.
+    if (!img.src) img.src = img.dataset.src;
+    if (!img.complete || !img.naturalWidth) {
+      try {
+        await img.decode();
+      } catch {
+        if (requested === index) setPaused(true);
+        return;
+      }
+    }
+    if (requested !== index) return;
+
+    slide.style.setProperty("--photo", `url("${img.src}")`);
     slides[current].classList.remove("is-active");
-    dots[current].classList.remove("is-active");
-    dots[current].setAttribute("aria-selected", "false");
-    current = i;
-    slides[current].classList.add("is-active");
-    dots[current].classList.add("is-active");
-    dots[current].setAttribute("aria-selected", "true");
+    slides[current].setAttribute("aria-hidden", "true");
+    dots[current].removeAttribute("aria-current");
+    current = index;
+    slide.classList.add("is-active");
+    slide.removeAttribute("aria-hidden");
+    dots[current].setAttribute("aria-current", "true");
+    controls.querySelector(".hero__number").textContent = number(current + 1);
+    caption.textContent = slide.dataset.label;
+    schedule();
   }
 
-  function start() {
-    clearInterval(timer);
-    timer = setInterval(() => show((current + 1) % slides.length), HERO_INTERVAL_MS);
+  function select(index) {
+    setPaused(true);
+    show((index + slides.length) % slides.length);
   }
 
+  toggle.addEventListener("click", () => setPaused(!paused));
+  controls.querySelector(".hero__prev").addEventListener("click", () => select(requested - 1));
+  controls.querySelector(".hero__next").addEventListener("click", () => select(requested + 1));
+  controls.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") select(requested - 1);
+    if (event.key === "ArrowRight") select(requested + 1);
+  });
+  motion.addEventListener("change", () => setPaused(true));
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(hero);
+
+  controls.querySelector(".hero__total").textContent = number(slides.length);
+  controls.hidden = false;
+  setPaused(paused);
   show(0);
-  start();
 }
 
 // ---------- Inicio ----------
